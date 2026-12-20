@@ -1,32 +1,51 @@
+
 # Incident alert service — Cloud Trace lab starter
 
-This repository supplies the **starter application** for the Pluralsight lab **Instrumenting Google Cloud Applications with Cloud Trace**.
+This repository supplies the starter application for the Pluralsight lab
+**Instrumenting Google Cloud Applications with Cloud Trace**.
 
 ## Scenario
 
-An incident alert assessment service deployed to Cloud Run classifies five monitoring events correctly, but its response time exceeds the lab requirement. The learner will investigate performance by adding custom application tracing, interpreting Cloud Trace evidence, and implementing a targeted code change.
+An incident alert assessment service running on Cloud Run correctly classifies
+five monitoring events but takes longer than the required response-time target.
+Learners add custom operation spans, identify the delay through Cloud Trace,
+correct the application, and verify the same workload.
 
-## Included files
+## Repository files
 
-- `app.py` — original Flask application with `/assess` and `/trace-check` endpoints
-- `policy_store.py` — simulated monitoring policy dependency
-- `trace_support.py` — provided Cloud Trace write helper (not an instrumentation exercise)
-- `alerts.json` — unchanged five-event test workload
-- `measure.sh` — warm-up and five-request median latency measurement
-- `verify_results.py` — final correctness and performance checks
-- `Dockerfile`, `requirements.txt` — Cloud Run application build
-- `.gcloudignore`, `.gitignore` — exclude local test artifacts
+- `app.py` — Flask starter application (`/`, `/trace-check`, `/assess`)
+- `policy_store.py` — Monitoring policy dependency
+- `trace_support.py` — Provided Cloud Trace v2 helper
+- `alerts.json` — Fixed five-event workload
+- `measure.sh` — Warm-up and five-request median measurement
+- `verify_results.py` — Final output and latency verification
+- `requirements.txt` — Python dependencies
+- `Dockerfile` — Cloud Run image definition
+- `README.md` — Repository overview
 
-## Lab environment
+## Lab constraints
 
-- One Cloud Run service, 1 vCPU, 512 MiB memory, region `us-east1`
-- Three Cloud Build source builds: initial, instrumented, optimized
-- Default runtime service identity with Cloud Trace write permissions **pre-provisioned**
-- Cloud Trace API enabled, and Cloud Trace viewing plus Cloud Run invocation allowed
-- No IAM modifications by learners
+- One Cloud Run service: `incident-alert-api` in `us-east1`
+- 1 vCPU, 512 MiB RAM, concurrency 1, maximum one instance
+- Exactly three source builds / service revisions
+- The lab account does not modify IAM policies or create service accounts
+- The Cloud Trace API must be enabled before deployment
+- The existing Cloud Run runtime identity must already be authorized to write
+  Cloud Trace spans; the learner cannot grant this permission in the sandbox
+- The learner must be able to invoke the private service and view traces
 
-## Starting the lab
+## Start
 
-Clone the official Pluralsight repository supplied in the lab guide, then follow the guided lab steps for deployment and diagnosis. The baseline application intentionally does **not** contain custom spans for the `/assess` request. Do not copy instructor solutions into this repository.
+```bash
+git clone https://github.com/pluralsight-cloud/Instrumenting-Google-Cloud-Applications-with-Cloud-Trace.git
+cd Instrumenting-Google-Cloud-Applications-with-Cloud-Trace
+```
 
-The `GET /trace-check` endpoint verifies Cloud Trace write access separately from the learner's instrumentation work.
+Follow the lab guide for environment setup, deployment, code edits, and testing.
+The baseline application intentionally lacks custom spans around `/assess`.
+Do not publish solution files in this repository.
+
+**Important:** `/trace-check` returns a `trace_write` status. If it returns
+`failed`, inspect the Cloud Run service logs before continuing. Enabling the
+Cloud Trace API can resolve `SERVICE_DISABLED`; missing runtime permissions
+require a sandbox configuration change and cannot be fixed in application code.

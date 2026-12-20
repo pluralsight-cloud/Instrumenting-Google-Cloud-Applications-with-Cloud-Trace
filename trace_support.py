@@ -1,3 +1,4 @@
+
 """Provided Cloud Trace writer. Learners instrument the application, not this file."""
 
 from contextlib import contextmanager

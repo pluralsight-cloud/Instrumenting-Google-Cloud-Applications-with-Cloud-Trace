@@ -1,3 +1,4 @@
+
 {
   "events": [
     {"event_id": "evt-101", "service": "edge-api", "metric": "latency_ms", "value": 960},

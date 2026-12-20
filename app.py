@@ -1,3 +1,4 @@
+
 """Incident alert assessment service — learner starter application."""
 
 import logging
@@ -26,9 +27,13 @@ def trace_check():
 
     try:
         trace.export(root_name="lab.trace_check")
-    except Exception:
+    except Exception as exc:
         app.logger.exception("trace_permission_probe_failed")
-        return jsonify(trace_write="failed", trace_id=trace.trace_id), 503
+        return jsonify(
+            trace_write="failed",
+            trace_id=trace.trace_id,
+            error_type=type(exc).__name__,
+        ), 503
 
     return jsonify(trace_write="ok", trace_id=trace.trace_id)
 

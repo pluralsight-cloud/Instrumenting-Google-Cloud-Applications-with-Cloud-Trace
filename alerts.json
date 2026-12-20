@@ -1,0 +1,9 @@
+{
+  "events": [
+    {"event_id": "evt-101", "service": "edge-api", "metric": "latency_ms", "value": 960},
+    {"event_id": "evt-102", "service": "message-worker", "metric": "error_rate_pct", "value": 3.4},
+    {"event_id": "evt-103", "service": "web-frontend", "metric": "cpu_pct", "value": 88},
+    {"event_id": "evt-104", "service": "sync-service", "metric": "latency_ms", "value": 180},
+    {"event_id": "evt-105", "service": "batch-scheduler", "metric": "error_rate_pct", "value": 6.2}
+  ]
+}
